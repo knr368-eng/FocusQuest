@@ -85,3 +85,40 @@ p{
     color: var(--muted);
     margin-top: 20px;
 }
+
+.controls{
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+button{
+    background: var(--border);
+    color: var(--text);
+    border: none;
+    padding: 12px 22px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+    transition: transform 0.2s ease-in-out, opacity 0.2s ease-in-out;
+}
+
+button:hover{
+    transform: translateY(-2px);
+    opacity: 0.85;
+}
+
+button:active{
+    transform: scale(0.96);
+}
+
+#startBtn{
+    background: var(--primary);
+    color: #101216;
+}
+
+#resetBtn{
+    color: var(--danger);
+}
