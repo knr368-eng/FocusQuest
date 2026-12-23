@@ -30,3 +30,37 @@ function updateDisplay() {
 }
 
 updateDisplay();
+
+function startTimer() {
+    if (timerInterval !== null || timeLeft <= 0) {
+        return;
+    }
+
+    endTime = Date.now() + timeLeft * 1000;
+
+    statusText.textContent = "Session running";
+
+    timerInterval = setInterval(() => {
+        timeLeft = Math.max(
+            0,
+            Math.ceil((endTime - Date.now())/1000)
+        ); 
+
+        updateDisplay();
+
+        if(timeLeft ===0 ){
+            finishSession();
+        }
+    }, 250);
+}
+
+function finishSession() {
+
+    clearInterval(timerInterval);
+    timerInterval = null;
+    statusText.textContent = "Session complete";
+}
+
+startBtn.addEventListener('click', startTimer);
+
+
