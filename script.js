@@ -104,3 +104,26 @@ function resetTimer() {
 pauseBtn.addEventListener("click", pauseTimer);
 
 resetBtn.addEventListener("click", resetTimer);
+
+function finishSession() {
+
+    clearInterval(timerInterval);
+
+    timerInterval = null;
+
+    if(isFocus){
+        statusText.textContent = "Good Job! Time for a break.";
+        isFocus = false;
+        totalTime = breakDuration;
+        sessionType.textContent = "Break Session";
+     }
+
+     else{
+        statusText.textContent = "Ready for another quest?";
+        isFocus = trued;
+        totalTime = focusDuration;
+     }
+
+     timeLeft = totalTime;
+     updateDisplay();
+}
