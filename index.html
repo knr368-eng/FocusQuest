@@ -1,10 +1,42 @@
 <!DOCTYPE html>
 <html lang="en">
+    
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FocusQuest</title>
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-    <h1>FocusQuest</h1>
+
+    <body>
+        <header>
+            <h1>FocusQuest</h1>
+            <p> Study. Battle. Level Up.</p>
+        </header>
+
+    <main class="dashboard">
+
+        <section class="card timer-card">
+
+            <h2 id="sessionType"> Focus Session</h2>
+
+            <div class="timer-ring">
+                <div id="timer">25:00</div>
+            </div>
+
+            <div class="controls">
+                <button id="startBtn">Start</button>
+                <button id="pauseBtn">Pause</button>
+                <button id="resetBtn">Reset</button>
+            </div>
+
+            <p id="status" role="status">Ready to focus</p>
+
+        </section>
+    </main>
+
+    <script src="script.js"></script>
 </body>
 </html>
