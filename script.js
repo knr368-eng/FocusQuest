@@ -63,4 +63,44 @@ function finishSession() {
 
 startBtn.addEventListener('click', startTimer);
 
+function pauseTimer() {
 
+    if (timerInterval === null) {
+        return;
+    }
+
+    timeLeft = Math.max(
+        0,
+        Math.ceil((endTime - Date.now()) / 1000)
+    );
+
+    clearInterval(timerInterval);
+
+    timerInterval = null;
+
+    updateDisplay();
+
+    if (timeLeft === 0) {
+        finishSession();
+        return;
+    }
+
+    statusText.textContent = "Session paused";
+}
+
+function resetTimer() {
+
+    clearInterval(timerInterval);
+
+    timerInterval = null;
+
+    timeLeft = totalTime;
+
+    updateDisplay();
+
+    statusText.textContent = "Timer reset";
+}
+
+pauseBtn.addEventListener("click", pauseTimer);
+
+resetBtn.addEventListener("click", resetTimer);
