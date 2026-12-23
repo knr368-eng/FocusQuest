@@ -45,3 +45,43 @@ h2{
 p{
     line-height: 1.5;
 }
+
+.dashboard{
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 24px;
+    max-width: 1050px;
+    margin: 0 auto;
+}
+
+.card{
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 28px;
+}
+
+.timer-card{
+    text-align: center;
+}
+
+.timer-ring{
+    width: 240px;
+    height: 240px;
+    margin: 24px auto;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--border);
+}
+
+#timer{
+    font-size: 56px;
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+}
+
+#status{
+    color: var(--muted);
+    margin-top: 20px;
+}
