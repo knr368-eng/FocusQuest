@@ -7,6 +7,14 @@ const resetBtn = document.getElementById('resetBtn');
 const statusText = document.getElementById('status');
 const sessionType = document.getElementById('sessionType');
 
+const byId = id => doucument.getElementById(id);
+
+const settingForm = byId('setting');
+const focusInput = byId('focus');
+const breakInput = byId('reset');
+
+const presetButtons = document.querySelectorAll('.preset button');
+
 let focusDuration = 25 * 60; 
 let breakDuration = 5 * 60;
 
@@ -17,6 +25,38 @@ let timerInterval = null;
 let endTime = null;
 
 let isFocus = true;
+
+settingsForm.addEventListener("submit", event => {
+
+    event.preventDefault();
+
+    focusDuration = focusInput.valueAsNumber * 60;
+
+    breakDuration = breakInput.valueAsNumber * 60;
+
+    totalTime = isFocus
+        ? focusDuration
+        : breakDuration;
+
+    resetTimer();
+
+    statusText.textContent = "Settings updated!";
+});
+
+presetButtons.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        focusInput.value = button.dataset.focus;
+
+        breakInput.value = button.dataset.break;
+
+        statusText.textContent =
+            "Preset selected. Apply to confirm.";
+
+    });
+
+});
 
 function updateDisplay() {
 

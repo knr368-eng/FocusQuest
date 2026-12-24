@@ -122,3 +122,66 @@ button:active{
 #resetBtn{
     color: var(--danger);
 }
+
+.settings-card{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.settings-description{
+    color: var(--muted);
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.presets{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.presents button{
+    flex:1;
+    font-size: 13px;
+    padding: 12px;
+}
+
+.presets button:hover{
+    background: var(--primary);
+    color: var(--background);
+}
+
+#setting {
+    display: grid;
+    gap: 14px;
+}
+
+#settings label{
+    font-size: 14px;
+    color: var(--muted);
+}
+
+#settings input{
+    width: 100%;
+    padding: 14px;
+
+    background: var(--background);
+    color: var(--text);
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    font-size: 16px;
+}
+
+#settings input:focus{
+    outline: 2px solid var(--primary);
+}
+
+#applySettings {
+    background: var(--primary);
+    color: var(--background);
+    margin-top: 10px;
+}

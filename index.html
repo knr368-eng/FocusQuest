@@ -34,6 +34,42 @@
             <p id="status" role="status">Ready to focus</p>
 
         </section>
+
+        <section class="card settings card">
+
+            <h2> Study Settings</h2>
+            <p> class = "Settings Description"> Choose how you study.</p>
+
+            <div class="presets">
+                <button type="button" data-focus="25" data-break="5">Classic</button>
+                <button type="button" data-focus="50" data-break="10">Deep Work</button>
+                <button type="button" data-focus="15" data-break="3">Quick Study</button>
+            </div>
+
+            <form id="focus">
+                <label for="focus"> Focus Duration (minutes)</label>
+                <input
+                    type="number"
+                    id="focus"
+                    name="focus"
+                    min="1"
+                    max="120"
+                    value="25"
+                    required
+                >
+
+                <label for="rest"> Break Duration (minutes)</label>
+                <input
+                    type="number"
+                    id="rest"                    min="1"
+                    max="60"
+                    value="5"
+                    required
+                >
+
+                <button type="submit" id="applySettings">Apply and Reset</button>
+            </form>
+        </section>
     </main>
 
     <script src="script.js"></script>
