@@ -54,13 +54,6 @@ function startTimer() {
     }, 250);
 }
 
-function finishSession() {
-
-    clearInterval(timerInterval);
-    timerInterval = null;
-    statusText.textContent = "Session complete";
-}
-
 startBtn.addEventListener('click', startTimer);
 
 function pauseTimer() {
@@ -120,8 +113,9 @@ function finishSession() {
 
      else{
         statusText.textContent = "Ready for another quest?";
-        isFocus = trued;
+        isFocus = true;
         totalTime = focusDuration;
+        sessionType.textContent = "Focus Session";
      }
 
      timeLeft = totalTime;
