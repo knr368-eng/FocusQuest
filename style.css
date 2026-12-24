@@ -185,3 +185,16 @@ button:active{
     color: var(--background);
     margin-top: 10px;
 }
+
+.timer-ring{
+    background: conic-gradient(var(--primary)  var(--progress,100%), var(--border)0%);
+}
+
+#timer{
+    width: calc(100% - 16px);
+    height: calc(100% - 16px);
+    background: var(--surface);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+}

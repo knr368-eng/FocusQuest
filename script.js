@@ -66,6 +66,13 @@ function updateDisplay() {
     const formattedMinutes = String(minutes).padStart(2,"0");
     const formattedSeconds = String(seconds).padStart(2,"0");
 
+    const percentage = (timeLeft/totalTime) * 100;
+
+    document.querySelector(".timer-ring")
+    .style.setProperty("--progress", `${percentage}%`);
+
+    document.title = `${timerDisplay.textContent}| FocusQuest`;
+    
     timerDisplay.textContent = `${formattedMinutes}:${formattedSeconds}`;
 }
 
