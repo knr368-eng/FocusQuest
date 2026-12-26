@@ -15,6 +15,10 @@ const breakInput = byId('reset');
 
 const presetButtons = document.querySelectorAll('.preset button');
 
+const healthBar = document.getElementById("healthBar");
+const bossHealth = document.getElementById("bossHealth");
+const battleLog = document.getElementById("battleLog");
+
 let focusDuration = 25 * 60; 
 let breakDuration = 5 * 60;
 
@@ -25,6 +29,10 @@ let timerInterval = null;
 let endTime = null;
 
 let isFocus = true;
+
+let bossMaxHP = 100;
+let bossHP = 100;
+
 
 settingsForm.addEventListener("submit", event => {
 
@@ -72,7 +80,7 @@ function updateDisplay() {
     .style.setProperty("--progress", `${percentage}%`);
 
     document.title = `${timerDisplay.textContent}| FocusQuest`;
-    
+
     timerDisplay.textContent = `${formattedMinutes}:${formattedSeconds}`;
 }
 
@@ -168,3 +176,29 @@ function finishSession() {
      timeLeft = totalTime;
      updateDisplay();
 }
+
+function updateBoss() {
+
+    healthBar.style.width =
+        `${(bossHP / bossMaxHP) * 100}%`;
+
+    bossHealth.textContent =
+        `${bossHP} / ${bossMaxHP} HP`;
+}
+
+function damageBoss() {
+
+    const damage = Math.max(
+        1,
+        Math.round(focusDuration / 60)
+    );
+
+    bossHP = Math.max(0, bossHP - damage);
+
+    battleLog.textContent =
+        `You dealt ${damage} damage!`;
+
+    updateBoss();
+}
+
+updateBoss();
