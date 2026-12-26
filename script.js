@@ -35,6 +35,9 @@ let bossHP = 100;
 
 let bossStage = 1;
 
+let playerLevel = 1;
+let playerXP = 0;
+
 const bosses = [
     { name: "The Distraction"},
     { name: "Doomscroll Slime" },
@@ -211,8 +214,9 @@ function damageBoss() {
 
     
     if (bossHP === 0) {
-    nextBoss();
-}
+        gainXP(50);
+        nextBoss();
+    }
     updateBoss();
 }
 
@@ -247,4 +251,33 @@ function nextBoss() {
     updateBoss();
 }
 
-renderBossIdentity();
+function updatePlayer() {
+
+    const requiredXP = playerLevel * 100;
+
+    document.getElementById("playerLevel")
+        .textContent = `Level ${playerLevel}`;
+
+    document.getElementById("xpText")
+        .textContent = `${playerXP} / ${requiredXP} XP`;
+
+    document.getElementById("xpBar")
+        .style.width = `${playerXP / requiredXP * 100}%`;
+}
+
+function gainXP(amount) {
+
+    playerXP += amount;
+
+    while (playerXP >= playerLevel * 100) {
+
+        playerXP -= playerLevel * 100;
+
+        playerLevel++;
+    }
+
+    updatePlayer();
+}
+
+updatePlayer();
+

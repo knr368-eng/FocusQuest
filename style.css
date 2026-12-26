@@ -231,3 +231,26 @@ button:active{
 #bossLevel {
     color: var(--primary);
 }
+
+.player {
+    max-width: 320px;
+    margin: 24px auto;
+    font-size: 14px;
+}
+
+.player .bar {
+    height: 8px;
+    margin: 10px 0;
+    background: var(--border);
+}
+
+#xpBar {
+    height: 100%;
+    width: 0%;
+    background: var(--primary);
+    transition: width 0.4s;
+}
+
+#xpText {
+    color: var(--muted);
+}
