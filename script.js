@@ -33,6 +33,17 @@ let isFocus = true;
 let bossMaxHP = 100;
 let bossHP = 100;
 
+let bossStage = 1;
+
+const bosses = [
+    { name: "The Distraction"},
+    { name: "Doomscroll Slime" },
+    { name: "Deadline Dragon" },
+    { name: "The Procrastinator" },
+    { name: "Exam Overlord" }
+];
+
+
 
 settingsForm.addEventListener("submit", event => {
 
@@ -198,7 +209,42 @@ function damageBoss() {
     battleLog.textContent =
         `You dealt ${damage} damage!`;
 
+    
+    if (bossHP === 0) {
+    nextBoss();
+}
     updateBoss();
 }
 
 updateBoss();
+
+function renderBossIdentity() {
+
+    const boss = bosses[(bossStage - 1) % bosses.length];
+
+    document.getElementById("bossName")
+        .textContent = boss.name;
+
+    document.getElementById("bossSprite")
+        .textContent = boss.icon;
+
+    document.getElementById("bossLevel")
+        .textContent = `Stage ${bossStage}`;
+}
+
+function nextBoss() {
+
+    bossStage++;
+
+    bossMaxHP = 100 + (bossStage - 1) * 25;
+
+    bossHP = bossMaxHP;
+
+    renderBossIdentity();
+
+    battleLog.textContent = "Boss defeated! New enemy appeared.";
+
+    updateBoss();
+}
+
+renderBossIdentity();
